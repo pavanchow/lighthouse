@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <title>Lighthouse Playground</title>
 <style>
   /* Base theme. Dark overrides come AFTER this block and re-declare both the
@@ -229,13 +230,14 @@
 </head>
 <body>
 <header>
+  <img src="logo.svg" alt="Lighthouse logo" width="72" height="72">
   <h1>Lighthouse Playground</h1>
   <p class="tagline">A dependency free browser rendering pipeline you can watch, stage by stage.</p>
   <a class="repo" href="https://github.com/pavanchow/lighthouse">github.com/pavanchow/lighthouse</a>
 </header>
 
 <main>
-  <details class="how how-details" open>
+  <details class="how how-details">
     <summary>How to use this playground</summary>
     <div>
       <p>This page runs the exact same pipeline as the Rust engine, reimplemented in JavaScript for teaching: HTML becomes a DOM tree, CSS becomes a stylesheet, the two are combined into computed styles, and those are laid out into boxes and painted onto the canvas. Everything updates as you type.</p>

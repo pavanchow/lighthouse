@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="Lighthouse logo" width="96">
+
 # Lighthouse
 
 A from scratch browser rendering engine with zero external dependencies, written in pure Rust (edition 2021). Lighthouse takes HTML and CSS and runs them through the same pipeline a real browser uses, one inspectable stage at a time.
