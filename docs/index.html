@@ -6,6 +6,7 @@
 <title>Lighthouse: a from-scratch browser rendering engine in Rust</title>
 <meta name="description" content="Lighthouse by Pavan Nallamothu: a from-scratch browser rendering engine written in pure Rust with zero dependencies. It runs HTML and CSS through the same pipeline a real browser uses, one inspectable stage at a time: tokenizer and tree builder, CSS cascade, style resolution, block and inline layout, and paint. Type markup and watch the DOM, computed styles, and box rectangles fall out, live.">
 <meta name="author" content="Pavan Nallamothu (pavanchow)">
+<meta name="keywords" content="browser rendering engine, from scratch, Rust, HTML parser, CSS cascade, specificity, box model, layout engine, block and inline layout, paint, display list, DOM, style resolution, dependency free, Servo, Blink, WebKit, teaching, Pavan Nallamothu, pavanchow">
 <link rel="canonical" href="https://pavanchow.github.io/lighthouse/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="author" href="https://github.com/pavanchow">
@@ -17,7 +18,7 @@
 <meta name="twitter:title" content="Lighthouse: a from-scratch browser rendering engine in Rust">
 <meta name="twitter:description" content="Watch markup become boxes. HTML and CSS run through a real browser pipeline you can inspect stage by stage.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lighthouse","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero external dependencies. It implements an HTML tokenizer and tree builder, a CSS parser with a proper cascade, style resolution with specificity and inheritance, a block and inline box model layout, and a paint stage that emits a display list and a headless raster.","url":"https://pavanchow.github.io/lighthouse/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/lighthouse","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lighthouse","applicationCategory":"DeveloperApplication","softwareVersion":"0.1.0","operatingSystem":"Linux, macOS, Windows","description":"Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero external dependencies. It implements an HTML tokenizer and tree builder, a CSS parser with a proper cascade, style resolution with specificity and inheritance, a block and inline box model layout, and a paint stage that emits a display list and a headless raster.","url":"https://pavanchow.github.io/lighthouse/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/lighthouse","license":"https://opensource.org/licenses/MIT"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]}
@@ -274,6 +275,27 @@
   footer { padding: 60px 24px; border-top: 1px solid var(--border); text-align: center; color: var(--text-2); font-size: 14px; }
   footer .name { color: var(--text); font-weight: 600; }
   footer p + p { margin-top: 10px; }
+
+  /* enrichment: nav version badge, live stat row, terminal, comparison, primitives, surfaces */
+  nav .v { color: var(--text-2); font-family: var(--mono); font-size: 12px; }
+  .statrow { display: flex; gap: 26px; flex-wrap: wrap; margin: 0 0 16px; padding: 16px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .statrow div { display: flex; flex-direction: column; }
+  .statrow .n { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .statrow .k { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+  .caption { font-family: var(--mono); font-size: 12px; color: var(--text-2); margin: 12px 0 0; }
+  .term { max-width: 820px; margin: 28px auto 0; background: #15161c; color: #ececf4; border-radius: 14px; padding: 20px 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .term .cm { color: #8a8d9a; } .term .g { color: #7fd6a0; } .term .b { color: #6ea8fe; } .term .y { color: #e8c07d; } .term .m { color: #c58af9; }
+  .cmp { max-width: 820px; margin: 36px auto 0; }
+  .cmp .r { display: grid; grid-template-columns: minmax(160px,1fr) 2fr; gap: 14px 38px; padding: 22px 0; border-top: 1px solid var(--border); }
+  .cmp .r:first-child { border-top: none; }
+  .cmp .r b { font-size: 17px; } .cmp .r p { color: var(--text-2); margin: 0; }
+  @media (max-width: 640px) { .cmp .r { grid-template-columns: 1fr; gap: 6px; } }
+  .pgrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; max-width: 900px; margin: 44px auto 0; }
+  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+  .pcard { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; }
+  .pcard h3 { font-family: var(--mono); font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pcard p { color: var(--text-2); font-size: 14.5px; margin: 0; }
+  .ptag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--accent-soft); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -282,7 +304,7 @@
 
 <nav><div class="row">
   <div class="brand"><img src="logo.svg" class="brandlogo" alt="" width="22" height="22">Lighthouse</div>
-  <div class="links"><a href="#sim">Playground</a><a href="#how">How it works</a><a href="#use">Use it</a><a class="gh" href="https://github.com/pavanchow/lighthouse">GitHub</a></div>
+  <div class="links"><a href="#sim">Playground</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#stages">Pipeline</a><a href="#use">Use it</a><a class="gh" href="https://github.com/pavanchow/lighthouse">GitHub</a><span class="v">v0.1.0</span></div>
 </div></nav>
 
 <div class="hero">
@@ -334,6 +356,9 @@
     </div>
   </div>
 
+  <div class="statrow" id="lh-stat" aria-live="polite"></div>
+  <p class="caption">every number above is computed by the in-browser engine on this page, the same pipeline as the Rust CLI. Nothing is sent anywhere.</p>
+
   <div class="panels">
     <section class="card" id="dom-card">
       <h2>DOM tree</h2>
@@ -373,8 +398,61 @@ Layout tree -&gt; [paint]  -&gt; Display list + raster</pre>
   <p class="lead" style="margin-top:24px">Three gates back the hardest stages and run in CI. HTML parse correctness serializes the DOM back to HTML and reparses it, asserting the two trees are equal. CSS cascade and specificity is checked against a reference specificity calculation. Layout invariants are checked over randomly generated documents, where every in flow block child must stay inside its parent content box, siblings must not overlap, and no box may have a negative or non finite dimension.</p>
 </div></section>
 
+<section class="narrative"><div class="wrap">
+  <h2>Real output, not a mock</h2>
+  <p class="lead">This is what <code>cargo run -- demo</code> prints for the layout stage: every box with its computed content rectangle, including the anonymous block wrappers the engine inserts around inline runs. The same numbers fall out of the playground above.</p>
+  <div class="term"><span class="cm">$ cargo run -- demo</span>
+<span class="y">== LAYOUT ==</span>
+<span class="b">block</span> &lt;__root__&gt;  content=(x:0.0 y:0.0 w:800.0 h:184.0)
+  <span class="b">block</span> &lt;html&gt;  content=(x:0.0 y:0.0 w:800.0 h:184.0)
+    <span class="b">block</span> &lt;body&gt;  content=(x:10.0 y:10.0 w:780.0 h:164.0)
+      <span class="b">block</span> &lt;div&gt;  content=(x:40.0 y:40.0 w:360.0 h:104.0)
+        <span class="b">block</span> &lt;h1&gt;  content=(x:44.0 y:44.0 w:352.0 h:33.6)
+          <span class="m">anon-block</span>  content=(x:44.0 y:44.0 w:352.0 h:33.6)
+            <span class="g">inline</span> #text "Lighthouse"  content=(x:44.0 y:44.0 w:140.0 h:33.6)
+        <span class="b">block</span> &lt;p&gt;  content=(x:46.0 y:87.6 w:348.0 h:19.2)
+          <span class="m">anon-block</span>  content=(x:46.0 y:87.6 w:348.0 h:19.2)
+            <span class="g">inline</span> #text "A dependency free rendering engine..."  content=(x:46.0 y:87.6 w:528.0 h:19.2)
+        <span class="b">block</span> &lt;p&gt;  content=(x:46.0 y:118.8 w:348.0 h:19.2)
+          <span class="m">anon-block</span>  content=(x:46.0 y:118.8 w:348.0 h:19.2)
+            <span class="g">inline</span> #text "Built by a"  content=(x:46.0 y:118.8 w:80.0 h:19.2)
+            <span class="g">inline</span> &lt;span&gt;  content=(x:126.0 y:118.8 w:64.0 h:19.2)</div>
+  <p class="lead" style="margin-top:24px">The CLI prints the same thing for the DOM, the computed styles, and an ASCII raster of the paint stage, in that order. Every stage is a plain data structure you can print and assert on.</p>
+</div></section>
+
+<section class="narrative" id="compare"><div class="wrap">
+  <h2>Where Lighthouse sits</h2>
+  <p class="lead">Real engines are the ground truth. Lighthouse does not compete with them on coverage or speed. It competes on being readable and inspectable while still running the real stages.</p>
+  <div class="cmp">
+    <div class="r"><b>Servo, Blink, WebKit</b><p>Production browser engines. Correct and fast across the whole web platform, and effectively opaque: millions of lines, deep in a rendering stack you cannot single step through in an afternoon.</p></div>
+    <div class="r"><b>robinson, "let's build a browser engine"</b><p>The classic teaching projects that inspired this space. They show the shape of the pipeline well, and usually stop before wiring every stage into one runnable tool with its own correctness gates.</p></div>
+    <div class="r"><b>Lighthouse</b><p>The readable middle. Small enough to read in an afternoon, complete enough to run HTML and CSS through a real tokenizer, cascade, style resolution, block and inline layout, and paint, with an intermediate representation you can print at every stage and three correctness gates that run in CI. Zero external dependencies.</p></div>
+  </div>
+</div></section>
+
+<section class="narrative" id="stages"><div class="wrap">
+  <span class="eyebrow" style="display:block;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)">The stages that matter</span>
+  <h2 style="margin-top:14px">Five pipeline stages, three gates.</h2>
+  <p class="lead">Each of these is a real module in <code>src/</code> with plain data types. Feed one stage's output straight into the next.</p>
+  <div class="pgrid">
+    <div class="pcard"><h3><span class="ptag">html</span> Tokenizer and tree builder</h3><p>Turns HTML text into a DOM tree: nesting, attributes, void elements, implicit closing of paragraphs and list items, and coalesced text runs. Nesting depth is capped so hostile markup cannot overflow the walks.</p></div>
+    <div class="pcard"><h3><span class="ptag">css</span> Parser and cascade</h3><p>Parses selectors and declarations into a stylesheet. Tag, class, id, and compound selectors, with specificity then source order deciding the winner. Non finite numbers are rejected at parse time.</p></div>
+    <div class="pcard"><h3><span class="ptag">style</span> Style resolution</h3><p>Matches rules to nodes and produces computed values with real specificity ordering and property inheritance, so <code>color</code> flows down while <code>font-size</code> comes from the winning rule.</p></div>
+    <div class="pcard"><h3><span class="ptag">layout</span> Block and inline box model</h3><p>Resolves widths, margins, borders, and padding, stacks block boxes, wraps inline runs into anonymous blocks, and clips every in flow box to its containing block so an oversized box is clamped, not escaped.</p></div>
+    <div class="pcard"><h3><span class="ptag">paint</span> Display list and raster</h3><p>Walks the layout tree into a display list of colored rectangles and text, then renders a headless ASCII raster. No GPU, no canvas dependency.</p></div>
+    <div class="pcard"><h3><span class="ptag">gate</span> Correctness gates</h3><p>Three gates back the hardest stages: DOM round trip serialize and reparse equality, cascade checked against a reference specificity calculation, and layout invariants fuzzed over random overflowing documents.</p></div>
+  </div>
+</div></section>
+
 <section class="narrative" id="use"><div class="wrap">
   <h2>Use it</h2>
+  <p class="lead">Lighthouse ships as a runnable CLI, a dependency free library with stable data types at every stage, a correctness gate you can run yourself, and a stress harness that fuzzes the full pipeline.</p>
+  <div class="cmp">
+    <div class="r"><b>CLI</b><p>Render a built in sample or a file, optionally with a companion stylesheet. Prints the DOM, the computed styles, the layout box tree, and an ASCII raster of the paint stage.</p></div>
+    <div class="r"><b>Library API</b><p><code>html::parse</code>, <code>css::parse</code>, <code>style::style_tree</code>, <code>layout::layout_tree</code>, and <code>paint::build_display_list</code>. Stop and inspect at any stage. No headless Chrome, no opaque black box.</p></div>
+    <div class="r"><b>Correctness gates</b><p>Three gates plus per module unit tests, all green under <code>cargo test</code>. The layout gate is reproducible through <code>LIGHTHOUSE_FUZZ_OPS</code> and <code>LIGHTHOUSE_FUZZ_SEED</code>.</p></div>
+    <div class="r"><b>Stress harness</b><p>The <code>stress</code> binary fuzzes layout invariants across millions of seeds and throws structurally hostile HTML and CSS at the pipeline inside <code>catch_unwind</code> with a watchdog that turns any hang into a reproducible failure.</p></div>
+  </div>
   <pre><span class="cm"># render a built in sample and print every stage</span>
 cargo run -- demo
 
@@ -1246,6 +1324,64 @@ if (document.readyState === "loading") {
 } else {
   init();
 }
+</script>
+
+<script>
+/* Additive stat strip. Reuses the engine functions defined above (they are
+   global) and recomputes on input, so every number is truly produced by the
+   same pipeline. It never touches the primary script. */
+(function () {
+  "use strict";
+  function countNodes(n) {
+    var c = (n.tag !== "__root__") ? 1 : 0;
+    var kids = n.children || [];
+    for (var i = 0; i < kids.length; i++) c += countNodes(kids[i]);
+    return c;
+  }
+  function countBoxes(box) {
+    var c = 1;
+    for (var i = 0; i < box.children.length; i++) c += countBoxes(box.children[i]);
+    return c;
+  }
+  function refresh() {
+    var el = document.getElementById("lh-stat");
+    if (!el || typeof parseHTML !== "function") return;
+    try {
+      var h = document.getElementById("html-in").value || "";
+      var css = document.getElementById("css-in").value || "";
+      var savedId = (typeof NODE_ID !== "undefined") ? NODE_ID : 0;
+      NODE_ID = 0;
+      var dom = parseHTML(h);
+      var sheet = parseCSS(css);
+      var styled = styleTree(dom, sheet, {});
+      var cc = document.getElementById("canvas-card");
+      var w = Math.max((cc ? cc.clientWidth : 800) - 36, 320);
+      var layout = layoutTree(styled, w);
+      NODE_ID = savedId;
+      var boxes = countBoxes(layout);
+      var stats = [
+        ["bytes in", h.length + css.length],
+        ["DOM nodes", countNodes(dom)],
+        ["CSS rules", sheet.rules.length],
+        ["layout boxes", boxes]
+      ];
+      el.innerHTML = stats.map(function (s) {
+        return '<div><span class="n">' + s[1] + '</span><span class="k">' + s[0] + '</span></div>';
+      }).join("");
+    } catch (e) { /* leave the last good stats in place */ }
+  }
+  function attach() {
+    var hi = document.getElementById("html-in");
+    var ci = document.getElementById("css-in");
+    if (!hi || !ci) { setTimeout(attach, 60); return; }
+    hi.addEventListener("input", refresh);
+    ci.addEventListener("input", refresh);
+    window.addEventListener("resize", refresh);
+    refresh();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", attach);
+  else attach();
+})();
 </script>
 </body>
 </html>
