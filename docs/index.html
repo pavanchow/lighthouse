@@ -3,8 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lighthouse: a from-scratch browser rendering engine in Rust</title>
+<meta name="description" content="Lighthouse by Pavan Nallamothu: a from-scratch browser rendering engine written in pure Rust with zero dependencies. It runs HTML and CSS through the same pipeline a real browser uses, one inspectable stage at a time: tokenizer and tree builder, CSS cascade, style resolution, block and inline layout, and paint. Type markup and watch the DOM, computed styles, and box rectangles fall out, live.">
+<meta name="author" content="Pavan Nallamothu (pavanchow)">
+<link rel="canonical" href="https://pavanchow.github.io/lighthouse/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<title>Lighthouse Playground</title>
+<link rel="author" href="https://github.com/pavanchow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lighthouse: a from-scratch browser rendering engine in Rust">
+<meta property="og:description" content="A dependency free browser rendering pipeline: HTML and CSS to DOM, computed styles, laid out boxes, and paint. Watch every stage, live. By Pavan Nallamothu.">
+<meta property="og:url" content="https://pavanchow.github.io/lighthouse/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lighthouse: a from-scratch browser rendering engine in Rust">
+<meta name="twitter:description" content="Watch markup become boxes. HTML and CSS run through a real browser pipeline you can inspect stage by stage.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lighthouse","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero external dependencies. It implements an HTML tokenizer and tree builder, a CSS parser with a proper cascade, style resolution with specificity and inheritance, a block and inline box model layout, and a paint stage that emits a display list and a headless raster.","url":"https://pavanchow.github.io/lighthouse/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/lighthouse","license":"https://opensource.org/licenses/MIT"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]}
+</script>
 <style>
   /* Base theme. Dark overrides come AFTER this block and re-declare both the
      variables and the body background, so a dark UA never leaves dark text on
@@ -226,15 +243,58 @@
     .editors { grid-template-columns: 1fr; }
     .panels { grid-template-columns: 1fr; grid-template-areas: "dom" "styles" "canvas"; }
   }
+
+  /* cocoon-grade page chrome, layered over the existing playground styles */
+  html { scroll-behavior: smooth; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+  nav .row { display: flex; justify-content: space-between; align-items: center; height: 56px; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  nav .brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; color: var(--text); }
+  nav .brand .gem { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #4da3ff, #0071e3); }
+  nav .links { display: flex; gap: 24px; align-items: center; }
+  nav .links a { color: var(--text); font-size: 14.5px; }
+  @media (max-width: 640px) { nav .links a:not(.gh) { display: none; } }
+  .hero { padding: 70px 0 18px; text-align: center; }
+  .hero .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); display: block; margin-top: 12px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 680; margin: 16px 0 0; }
+  .hero p.sub { max-width: 700px; margin: 22px auto 0; font-size: clamp(17px, 2.1vw, 21px); color: var(--text-2); }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid var(--text); color: var(--text); }
+  .btn:hover { opacity: 0.75; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .stage { margin: 8px 0 0; }
+  .narrative { padding: 72px 0; border-top: 1px solid var(--border); margin-top: 8px; }
+  .narrative h2 { font-size: clamp(26px, 4.2vw, 38px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 660; text-align: center; max-width: 820px; margin: 0 auto; }
+  .narrative .lead { max-width: 720px; margin: 18px auto 0; text-align: center; color: var(--text-2); }
+  .narrative pre { background: #15161c; color: #ececf4; border-radius: 14px; padding: 20px 22px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; max-width: 820px; margin: 26px auto 0; white-space: pre; }
+  .narrative pre .cm { color: #8a8d9a; }
+  .narrative pre .g { color: #7fd6a0; }
+  footer { padding: 60px 24px; border-top: 1px solid var(--border); text-align: center; color: var(--text-2); font-size: 14px; }
+  footer .name { color: var(--text); font-weight: 600; }
+  footer p + p { margin-top: 10px; }
 </style>
 </head>
 <body>
-<header>
+
+<noscript><div class="wrap" style="padding:40px 24px;color:var(--text-2)">Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero dependencies. It runs HTML and CSS through the same pipeline a real browser uses: tokenizer and tree builder, CSS cascade, style resolution, block and inline layout, and paint. Source: <a href="https://github.com/pavanchow/lighthouse">github.com/pavanchow/lighthouse</a>.</div></noscript>
+
+<nav><div class="row">
+  <div class="brand"><span class="gem"></span>Lighthouse</div>
+  <div class="links"><a href="#sim">Playground</a><a href="#how">How it works</a><a href="#use">Use it</a><a class="gh" href="https://github.com/pavanchow/lighthouse">GitHub</a></div>
+</div></nav>
+
+<div class="hero">
   <img src="logo.svg" alt="Lighthouse logo" width="72" height="72">
-  <h1>Lighthouse Playground</h1>
-  <p class="tagline">A dependency free browser rendering pipeline you can watch, stage by stage.</p>
-  <a class="repo" href="https://github.com/pavanchow/lighthouse">github.com/pavanchow/lighthouse</a>
-</header>
+  <span class="eyebrow">Rust · browser rendering engine from scratch</span>
+  <h1>Watch markup<br>become boxes.</h1>
+  <p class="sub">Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero dependencies. It runs HTML and CSS through the same pipeline a real browser uses, one inspectable stage at a time: an HTML tokenizer and tree builder, a CSS parser with a real cascade, style resolution with specificity and inheritance, block and inline layout, and paint. Type markup and styles and watch the DOM, the computed styles, and the exact box rectangles fall out, live.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#sim">Open the playground</a>
+    <a class="btn" href="https://github.com/pavanchow/lighthouse">View on GitHub</a>
+  </div>
+</div>
 
 <main>
   <details class="how how-details">
@@ -262,6 +322,7 @@
     </div>
   </details>
 
+  <div class="stage" id="sim">
   <div class="editors">
     <div class="field">
       <label for="html-in">HTML</label>
@@ -298,11 +359,37 @@
       <div class="body" style="max-height:none;"><canvas id="view"></canvas></div>
     </section>
   </div>
+  </div>
 </main>
 
+<section class="narrative" id="how"><div class="wrap">
+  <h2>Every stage is a real, inspectable step</h2>
+  <p class="lead">Lighthouse implements the real core of a browser: an HTML tokenizer and tree builder, a CSS parser with a proper cascade, style resolution with specificity and inheritance, a block and inline box model, and a paint stage that emits a display list. There is no networking, no JavaScript engine, and no GPU, just the part that turns markup and styles into positioned boxes.</p>
+  <pre>HTML text   -&gt; [html]   -&gt; DOM tree
+CSS text    -&gt; [css]    -&gt; Stylesheet
+DOM + CSS   -&gt; [style]  -&gt; Styled tree (computed values)
+Styled tree -&gt; [layout] -&gt; Layout tree (absolute rectangles)
+Layout tree -&gt; [paint]  -&gt; Display list + raster</pre>
+  <p class="lead" style="margin-top:24px">Three gates back the hardest stages and run in CI. HTML parse correctness serializes the DOM back to HTML and reparses it, asserting the two trees are equal. CSS cascade and specificity is checked against a reference specificity calculation. Layout invariants are checked over randomly generated documents, where every in flow block child must stay inside its parent content box, siblings must not overlap, and no box may have a negative or non finite dimension.</p>
+</div></section>
+
+<section class="narrative" id="use"><div class="wrap">
+  <h2>Use it</h2>
+  <pre><span class="cm"># render a built in sample and print every stage</span>
+cargo run -- demo
+
+<span class="cm"># render a file, optionally with a companion stylesheet</span>
+cargo run -- page.html
+cargo run -- page.html --css sheet.css
+
+<span class="cm"># run the correctness gates and unit tests</span>
+cargo test
+LIGHTHOUSE_FUZZ_OPS=5000 LIGHTHOUSE_FUZZ_SEED=1 cargo test fuzz_layout_invariants_hold</pre>
+</div></section>
+
 <footer>
-  Lighthouse is a teaching grade rendering engine. Source and the Rust version at
-  <a href="https://github.com/pavanchow/lighthouse">github.com/pavanchow/lighthouse</a>.
+  <p>Lighthouse is MIT licensed. Source, tests, and design notes are on <a href="https://github.com/pavanchow/lighthouse">GitHub</a>.</p>
+  <p>By <span class="name">Pavan Nallamothu</span>.</p>
 </footer>
 
 <script>
