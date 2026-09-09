@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lighthouse: a from-scratch browser rendering engine in Rust</title>
-<meta name="description" content="Lighthouse by Pavan Nallamothu: a from-scratch browser rendering engine written in pure Rust with zero dependencies. It runs HTML and CSS through the same pipeline a real browser uses, one inspectable stage at a time: tokenizer and tree builder, CSS cascade, style resolution, block and inline layout, and paint. Type markup and watch the DOM, computed styles, and box rectangles fall out, live.">
-<meta name="author" content="Pavan Nallamothu (pavanchow)">
-<meta name="keywords" content="browser rendering engine, from scratch, Rust, HTML parser, CSS cascade, specificity, box model, layout engine, block and inline layout, paint, display list, DOM, style resolution, dependency free, Servo, Blink, WebKit, teaching, Pavan Nallamothu, pavanchow">
+<title>Lighthouse: browser rendering engine in Rust | Pavan Nallamothu</title>
+<meta name="description" content="Lighthouse is a browser rendering engine in Rust: HTML and CSS through a real pipeline of DOM, cascade, layout, and paint, live. By Pavan Nallamothu.">
+<meta name="keywords" content="Lighthouse, browser rendering engine in Rust, browser engine Rust, HTML parser, CSS cascade, specificity, box model, layout engine, block and inline layout, paint, display list, rendering pipeline, from scratch browser engine, Lighthouse rust, Pavan Nallamothu, pavanchow">
+<meta name="author" content="Pavan Nallamothu">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://pavanchow.github.io/lighthouse/">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="author" href="https://github.com/pavanchow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lighthouse: a from-scratch browser rendering engine in Rust">
-<meta property="og:description" content="A dependency free browser rendering pipeline: HTML and CSS to DOM, computed styles, laid out boxes, and paint. Watch every stage, live. By Pavan Nallamothu.">
+<meta property="og:site_name" content="Pavan Nallamothu">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lighthouse: browser rendering engine in Rust | Pavan Nallamothu">
+<meta property="og:description" content="Lighthouse is a browser rendering engine in Rust: HTML and CSS through a real pipeline of DOM, cascade, layout, and paint, live. By Pavan Nallamothu.">
 <meta property="og:url" content="https://pavanchow.github.io/lighthouse/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Lighthouse: a from-scratch browser rendering engine in Rust">
-<meta name="twitter:description" content="Watch markup become boxes. HTML and CSS run through a real browser pipeline you can inspect stage by stage.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lighthouse","applicationCategory":"DeveloperApplication","softwareVersion":"0.1.0","operatingSystem":"Linux, macOS, Windows","description":"Lighthouse is a from-scratch browser rendering engine written in pure Rust with zero external dependencies. It implements an HTML tokenizer and tree builder, a CSS parser with a proper cascade, style resolution with specificity and inheritance, a block and inline box model layout, and a paint stage that emits a display list and a headless raster.","url":"https://pavanchow.github.io/lighthouse/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/lighthouse","license":"https://opensource.org/licenses/MIT"}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]}
-</script>
+<meta property="og:image" content="https://pavanchow.github.io/lighthouse/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lighthouse by Pavan Nallamothu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lighthouse: browser rendering engine in Rust | Pavan Nallamothu">
+<meta name="twitter:description" content="Lighthouse is a browser rendering engine in Rust: HTML and CSS through a real pipeline of DOM, cascade, layout, and paint, live. By Pavan Nallamothu.">
+<meta name="twitter:image" content="https://pavanchow.github.io/lighthouse/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/pavanchow#person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","jobTitle":"Software Engineer and Security Researcher","knowsAbout":["Rust","systems programming","compilers","operating systems","databases","browser engines","cryptography","security research"],"sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]},{"@type":"SoftwareApplication","@id":"https://pavanchow.github.io/lighthouse/#software","name":"Lighthouse","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Lighthouse is a browser rendering engine in Rust: HTML and CSS through a real pipeline of DOM, cascade, layout, and paint, live. By Pavan Nallamothu.","url":"https://pavanchow.github.io/lighthouse/","image":"https://pavanchow.github.io/lighthouse/og-image.png","softwareVersion":"0.1.0","programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/lighthouse","datePublished":"2026-08-21","author":{"@id":"https://github.com/pavanchow#person"},"publisher":{"@id":"https://github.com/pavanchow#person"},"keywords":"Lighthouse, browser rendering engine in Rust, browser engine Rust, HTML parser, CSS cascade, specificity, box model, layout engine, block and inline layout, paint, display list, rendering pipeline, from scratch browser engine, Lighthouse rust, Pavan Nallamothu, pavanchow","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["HTML tokenizer and tree builder","CSS parser with cascade","Style resolution with specificity","Block and inline layout","Paint and display list","Headless raster output"],"license":"https://opensource.org/licenses/MIT"},{"@type":"WebSite","@id":"https://pavanchow.github.io/lighthouse/#website","name":"Lighthouse by Pavan Nallamothu","url":"https://pavanchow.github.io/lighthouse/","author":{"@id":"https://github.com/pavanchow#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pavan Nallamothu","item":"https://github.com/pavanchow"},{"@type":"ListItem","position":2,"name":"Lighthouse","item":"https://pavanchow.github.io/lighthouse/"}]},{"@type":"WebPage","@id":"https://pavanchow.github.io/lighthouse/","url":"https://pavanchow.github.io/lighthouse/","name":"Lighthouse: browser rendering engine in Rust | Pavan Nallamothu","isPartOf":{"@id":"https://pavanchow.github.io/lighthouse/#website"},"about":{"@id":"https://pavanchow.github.io/lighthouse/#software"},"author":{"@id":"https://github.com/pavanchow#person"},"inLanguage":"en"}]}</script>
+
 <style>
   /* Base theme. Dark overrides come AFTER this block and re-declare both the
      variables and the body background, so a dark UA never leaves dark text on
@@ -468,6 +471,18 @@ LIGHTHOUSE_FUZZ_OPS=5000 LIGHTHOUSE_FUZZ_SEED=1 cargo test fuzz_layout_invariant
 <footer>
   <p>Lighthouse is MIT licensed. Source, tests, and design notes are on <a href="https://github.com/pavanchow/lighthouse">GitHub</a>.</p>
   <p>By <span class="name">Pavan Nallamothu</span>.</p>
+<div class="more-tools" style="margin-top:30px;font-size:14px;line-height:2">
+    <p style="font-weight:600;margin-bottom:6px">More open-source tools by Pavan Nallamothu</p>
+    <p>
+      <a href="https://pavanchow.github.io/kaleidoscope/">Kaleidoscope, a browser engine in Rust</a> &middot;
+      <a href="https://pavanchow.github.io/prism/">Prism, a software rasterizer in Rust</a> &middot;
+      <a href="https://pavanchow.github.io/loom/">Loom, a GUI layout engine in Rust</a> &middot;
+      <a href="https://pavanchow.github.io/quill/">Quill, an editable text buffer in Rust</a> &middot;
+      <a href="https://pavanchow.github.io/atelier/">Atelier, a code-intelligence engine in Rust</a> &middot;
+      <a href="https://pavanchow.github.io/whetstone/">Whetstone, a compiler optimizer in Rust</a> &middot;
+      <a href="https://github.com/pavanchow">All projects on GitHub</a>
+    </p>
+  </div>
 </footer>
 
 <script>
