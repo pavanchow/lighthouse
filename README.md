@@ -6,6 +6,8 @@ Lighthouse is a from-scratch browser rendering engine written in pure Rust with 
 
 **[Live demo](https://pavanchow.github.io/lighthouse/)** · MIT licensed · pure Rust, teaching-grade engine
 
+Built from scratch by [Pavan Nallamothu](https://pavanchow.github.io/) ([LinkedIn](https://www.linkedin.com/in/pavanchow/), [GitHub](https://github.com/pavanchow)).
+
 ```text
 HTML text   -> [html]   -> DOM tree
 CSS text    -> [css]    -> Stylesheet
